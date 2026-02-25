@@ -7,16 +7,12 @@ export const ESP_DEFAULT_IP = '192.168.4.1';
 export const ESP_BASE_URL = `http://${ESP_DEFAULT_IP}`;
 
 /**
- * Endpoints the ESP will expose.
- * Update these in esp.ts when the ESP coder provides the actual API.
- *
- * App expects:
- * - ping: GET returns 200 (any body) so we know 192.168.4.1 is reachable.
- * - moisture: GET returns current reading. Supported formats:
- *   - JSON: { "moisture": number } or { "value": number } or { "reading": number }
- *   - Plain text: a single number (e.g. "42")
+ * Endpoints matching the ESP32 Soil Moisture Sensor (handleRoot, handleAPIData).
+ * - ping: GET / → HTML 200 (used to check connection).
+ * - data: GET /api/data → JSON { raw, moisture, voltage, status } for live readings.
  */
 export const ESP_ENDPOINTS = {
   ping: '/',
-  moisture: '/moisture',
+  /** All sensor data in one JSON: raw, moisture, voltage, status */
+  data: '/api/data',
 } as const;
